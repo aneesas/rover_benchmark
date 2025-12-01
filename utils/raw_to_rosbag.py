@@ -75,7 +75,7 @@ class SensorDataHandler():
         
     def _get_unix_timestamp(self, filepath):
         filename = os.path.basename(filepath)
-        timestamp_match = re.match(r"(\d+\.\d+)", filename)
+        timestamp_match = re.search(r"(\d+\.\d+)", filename)
         
         if timestamp_match:
             return float(timestamp_match.group(1))
