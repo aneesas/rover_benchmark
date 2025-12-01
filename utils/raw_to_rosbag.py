@@ -130,22 +130,26 @@ class IntelD435iCameraHandler(SensorDataHandler):
             is_depth=True,
         )
 
-        imu_data = pandas.read_csv(
-            os.path.join(input_directory, "realsense_D435i", "imu", "imu.txt"), 
-            sep=",",
-            header=None,
-            names=["timestamp", "acc_x", "acc_y", "acc_z", "gyro_x", "gyro_y", "gyro_z"]
-        )
+        imu_data_path = os.path.join(input_directory, "realsense_D435i", "imu", "imu.txt")
+        if os.path.exists(imu_data_path):
+            imu_data = pandas.read_csv(
+                os.path.join(input_directory, "realsense_D435i", "imu", "imu.txt"), 
+                sep=",",
+                header=None,
+                names=["timestamp", "acc_x", "acc_y", "acc_z", "gyro_x", "gyro_y", "gyro_z"]
+            )
 
-        imu_data = imu_data.set_index(
-            pandas.to_datetime(imu_data["timestamp"], unit="s")
-        ).drop("timestamp", axis=1)
+            imu_data = imu_data.set_index(
+                pandas.to_datetime(imu_data["timestamp"], unit="s")
+            ).drop("timestamp", axis=1)
 
-        self._add_imu_data_to_bag(
-            imu_data,
-            bag,
-            "/d435i/imu",
-        )
+            self._add_imu_data_to_bag(
+                imu_data,
+                bag,
+                "/d435i/imu",
+            )
+        else:
+            print("No IMU data available for D435i; skipping.")
         
 class IntelT265CameraHandler(SensorDataHandler):
 
